@@ -1,0 +1,834 @@
+:root {
+  --pink: #ff6b8b;
+  --pink-dark: #f04f5f;
+  --pink-light: #ffd1dc;
+  --white: #ffffff;
+  --shadow: 0 20px 50px rgba(240, 79, 95, 0.25);
+  --text: #3b2d2f;
+  --muted: #7a5d62;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: var(--pink);
+  color: var(--text);
+  overflow-x: hidden;
+}
+/* ======================
+   GLOBAL ROMANTIC BORDER
+====================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 18px;
+
+  border-radius: 28px;
+  border: 2px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+    0 0 0 6px rgba(255,255,255,0.15),
+    0 20px 60px rgba(240,79,95,0.25);
+
+  pointer-events: none;
+  z-index: 999; /* always above background */
+}
+
+
+h1,
+h2,
+h3 {
+  font-family: "Dancing Script", cursive;
+  margin: 0 0 12px;
+  color: #3a1f26;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 42px 36px;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card--large {
+  min-height: 340px;
+}
+
+.card--wide {
+  max-width: 1200px;   /* a bit wider */
+  min-height: 520px;  /* 🔥 makes it longer vertically */
+  padding: 56px 48px; /* gives more breathing room */
+}
+
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.button-row {
+  margin: 28px auto 18px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  min-height: 60px;
+}
+
+.btn {
+  border: none;
+  padding: 14px 32px;
+  font-size: 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-yes {
+  background: var(--pink-dark);
+  color: var(--white);
+  box-shadow: 0 10px 20px rgba(240, 79, 95, 0.35);
+  animation: heartbeat 1.8s infinite;
+}
+
+.btn-no {
+  background: #f5f1f2;
+  color: #7b5c63;
+  border: 1px solid #efd9df;
+  position: relative;
+
+  transition:
+    left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s ease;
+}
+
+.tease {
+  font-style: italic;
+  color: #c85b6b;
+  min-height: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.tease.show {
+  opacity: 1;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, auto); /* no stretching */
+  justify-content: center;  /* 🔥 centers horizontally */
+  gap: 18px;                 /* more breathing space */
+  margin-top: 46px;
+}
+
+
+.time-box {
+  background: #ffeef2;
+  border-radius: 60px;
+  padding: 34px 78px;     /* 🔥 BIGGER BOX */
+  min-width: 40px;       /* keeps them chunky */
+  box-shadow: inset 0 0 0 6px #ffd4de;
+  animation: pulse 2s infinite;
+}
+
+.time-box span {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #d74b61;
+}
+
+.time-box small {
+  font-size: .85rem;
+  letter-spacing: 0.008em;
+  text-transform: uppercase;
+  color: #b35c6c;
+}
+
+.reveal {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.reveal.show {
+  display: flex;
+  animation: fadeInUp 1s ease;
+}
+
+.qr {
+  width: 180px;
+  height: 180px;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(240, 79, 95, 0.2);
+}
+
+.inline-link {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.soft-link {
+  color: #d74b61;
+  font-weight: 600;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.gift-card {
+  background: #fff5f7;
+  border-radius: 22px;
+  padding: 20px 16px 24px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(240, 79, 95, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gift-card img {
+  width: 90px;
+  height: 90px;
+  transition: transform 0.2s ease;
+}
+
+.gift-card h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.1rem;
+  margin-top: 12px;
+}
+
+.gift-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.gift-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 24px rgba(240, 79, 95, 0.2);
+}
+
+.gift-card:hover img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.gift-card:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -60px;
+
+  font-size: 42px;              /* 🔥 bigger hearts */
+  color: rgba(255, 255, 255, 0.85); /* 🔥 more visible */
+
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(255,255,255,0.25)); /* soft glow */
+
+  animation: floatUp 16s linear infinite; /* smoother movement */
+  /* Desync floating hearts so they appear continuously */
+.floating-hearts span:nth-child(1) { animation-delay: -2s; }
+.floating-hearts span:nth-child(2) { animation-delay: -100s; }
+.floating-hearts span:nth-child(3) { animation-delay: -14s; }
+.floating-hearts span:nth-child(4) { animation-delay: -20s; }
+.floating-hearts span:nth-child(5) { animation-delay: -26s; }
+
+}
+
+
+.floating-hearts span:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+  left: 30%;
+  animation-delay: 2s;
+  font-size: 30px;
+}
+
+.floating-hearts span:nth-child(3) {
+  left: 50%;
+  animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+  left: 70%;
+  animation-delay: 1s;
+  font-size: 28px;
+}
+
+.floating-hearts span:nth-child(5) {
+  left: 85%;
+  animation-delay: 3s;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 16px;
+  opacity: 0.85;
+  animation: confettiFall 3.5s ease-out forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.9s ease both;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes teaseFade {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .gift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 32px 24px;
+  }
+}
+
+/* ======================
+   CINEMATIC PHOTO SCROLL
+====================== */
+
+.photo-scroll {
+  position: relative;
+  height: calc(var(--photo-count, 1) * 100vh);
+  background: transparent;
+}
+
+.photo-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.photo-panel.active {
+  opacity: 1;
+}
+
+.photo-panel img {
+  width: min(70vw, 420px);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+}
+.photo-scroll {
+  overflow: hidden;
+}
+.photo-scroll {
+  position: relative;
+  height: calc(var(--photo-count, 1) * 100vh);
+  background: transparent;
+
+  /* 💘 NEW BORDER STYLE */
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+/* ======================
+   YAY PAGE – ROMANTIC GLOW
+====================== */
+
+/* soft breathing glow */
+.time-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.time-box::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 22px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 150, 170, 0.35),
+    transparent 60%
+  );
+  opacity: 0;
+  animation: glowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* subtle shine sweep */
+.time-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.5),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shineMove 6s infinite;
+}
+
+/* glow animation */
+@keyframes glowPulse {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.2; }
+}
+
+/* moving light sweep */
+@keyframes shineMove {
+  0% { left: -120%; }
+  60% { left: 120%; }
+  100% { left: 120%; }
+}
+/* ======================
+   FEB14 GIFT CARDS – SOFT GLOW + MICRO BOUNCE
+====================== */
+
+.gift-card {
+  position: relative;
+  overflow: hidden;
+
+  /* softer bounce than buttons */
+  animation: giftFloat 4.5s ease-in-out infinite;
+}
+
+/* gentle glow layer */
+.gift-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 150, 170, 0.25),
+    transparent 65%
+  );
+  opacity: 0.35;
+  animation: giftGlow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* slow romantic breathing glow */
+@keyframes giftGlow {
+  0%   { opacity: 0.25; }
+  50%  { opacity: 0.5; }
+  100% { opacity: 0.25; }
+}
+
+/* VERY subtle float (less than yes button heartbeat) */
+@keyframes giftFloat {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+/* ======================
+   MUSIC PAGE
+====================== */
+
+.music-player {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.music-player iframe {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(240,79,95,0.18);
+}
+/* ======================
+   MUSIC PAGE STYLING
+====================== */
+
+.music-player {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.music-player iframe {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(240,79,95,0.18);
+  transition: transform 0.3s ease;
+}
+
+.music-player iframe:hover {
+  transform: translateY(-4px);
+}
+/* ======================
+   VINYL MINI GAME
+====================== */
+
+.vinyl-row {
+  margin-top: 42px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 90px); /* match vinyl size */
+  justify-content: center;
+  gap: 48px 56px;
+}
+
+
+
+.vinyl {
+  font-size: 60px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.vinyl:hover {
+  transform: translateY(-6px) rotate(-6deg) scale(1.05);
+}
+
+.vinyl.correct {
+  animation: heartbeat 1.2s infinite;
+}
+/* ======================
+   AESTHETIC VINYL RECORDS
+====================== */
+
+.vinyl {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+
+  /* fake vinyl look */
+  background:
+    radial-gradient(circle at center, #ffd1dc 8%, #111 9%, #111 28%, #222 29%, #111 32%, #000 60%);
+
+  box-shadow:
+    0 12px 24px rgba(0,0,0,0.25),
+    inset 0 0 10px rgba(255,255,255,0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 0; /* hides emoji if still there */
+
+  animation: vinylSpin 8s linear infinite;
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+/* center label */
+.vinyl::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff6b8b;
+  box-shadow: 0 0 6px rgba(255,107,139,0.6);
+}
+
+/* hover glow + lift */
+.vinyl:hover {
+  transform: translateY(-8px) scale(1.06);
+  box-shadow:
+    0 20px 40px rgba(240,79,95,0.35),
+    0 0 20px rgba(255,150,170,0.5);
+}
+
+/* soft click bounce */
+.vinyl:active {
+  transform: scale(0.92);
+}
+
+/* correct vinyl heartbeat */
+.vinyl.correct {
+  animation:
+    vinylSpin 8s linear infinite,
+    heartbeat 1.2s infinite;
+}
+
+/* spinning animation */
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+/* ======================
+   WRONG VINYL POPUP
+====================== */
+
+.wrong-popup {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.wrong-popup img {
+  width: 120px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  margin-bottom: 8px;
+}
+
+.wrong-popup p {
+  font-family: "Poppins", sans-serif;
+  color: #7a5d62;
+  font-size: 0.95rem;
+}
+/* ======================
+   HIDE SCROLLBAR (KEEP SCROLL)
+====================== */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* IE/Old Edge */
+body {
+  -ms-overflow-style: none;
+}
+/* ===== POEMS PAGE LETTER CARDS ===== */
+
+.letter-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:40px;
+    width:70%;
+    margin:60px auto;
+}
+
+.letter-box{
+    height:120px;
+    border-radius:18px;
+    background:white;      /* white vintage cards */
+    color:black;           /* black text */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:0.3s ease;
+    font-size:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.letter-box:hover{
+    transform:scale(1.08);
+    background:#f4f4f4;
+}
+/* ======================
+   CUTE FLOATING BACK BUTTON
+====================== */
+
+.back-cute{
+  position: fixed;
+  top: 38px;      /* sits below romantic border */
+  left: 42px;
+
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+
+  padding: 10px 18px;
+  border-radius: 999px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  color: #c74863;
+
+  box-shadow:
+    0 8px 20px rgba(240,79,95,0.25);
+
+  z-index: 1000;
+  transition: all 0.25s ease;
+}
+
+/* soft romantic hover */
+.back-cute:hover{
+  transform: translateY(-3px) scale(1.05);
+  background:#ffffff;
+  box-shadow:
+    0 12px 30px rgba(240,79,95,0.35),
+    0 0 12px rgba(255,150,170,0.4);
+}
+/* ======================
+   PHOTOS PAGE SIZE TWEAK
+====================== */
+
+.photos-card{
+  min-height: auto;   /* removes forced tall space */
+  padding: 42px 48px; /* slightly tighter */
+}
+.photos-card img{
+  margin-top: 10px;
+}
+/* ======================
+   FIX GIANT WHITE CARD ON PHOTOS PAGE
+====================== */
+
+.photos-page .card--wide{
+  min-height: auto !important;
+  display: inline-block;
+}
+
+.photos-page .page{
+  align-items: flex-start;   /* stops vertical stretching */
+  padding-top: 80px;         /* keeps it nicely placed */
+}

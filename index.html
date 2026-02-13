@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="fade-in">
+        <div class="floating-hearts"></div>
+
+
+    <main class="page">
+      <section class="card card--large" id="proposalCard">
+        <h1>Will you be my Valentine? 💌</h1>
+        <p class="subtitle">I promise cute surprises and lots of love.</p>
+
+        <div class="button-row" id="buttonRow">
+          <button class="btn btn-yes" id="yesButton">YES</button>
+          <button class="btn btn-no" id="noButton">NO</button>
+        </div>
+
+        <p class="tease" id="teaseMessage" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <audio id="bgMusic" src="assets/those-eyes.mp3" loop></audio>
+    <script src="script.js"></script>
+  </body>
+</html>

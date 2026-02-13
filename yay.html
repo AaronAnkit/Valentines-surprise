@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yay!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="fade-in">
+    <div class="floating-hearts"></div>
+
+    <div class="confetti" id="confetti"></div>
+
+    <main class="page">
+      <section class="card card--large card--wide">
+
+        <h1>Yayyy! I knew you’d say yes 🥹❤️</h1>
+        <p class="subtitle" id="unlockText">Your Valentine’s surprise unlocks in…</p>
+
+        <div class="countdown" id="countdown">
+          <div class="time-box">
+            <span id="days">00</span>
+            <small>Days</small>
+          </div>
+          <div class="time-box">
+            <span id="hours">00</span>
+            <small>Hours</small>
+          </div>
+          <div class="time-box">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+          </div>
+          <div class="time-box">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+          </div>
+        </div>
+
+        <div class="reveal" id="reveal">
+          <p class="reveal-text">Here are your gifts, my love 💝</p>
+          <img id="qrCode" class="qr" alt="QR code to the gift hub" />
+          <p class="inline-link">
+            Or if scanning is too much work, just
+            <a href="feb14.html" class="soft-link">click here</a> 💝
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <audio id="bgMusic" src="assets/those-eyes.mp3" loop></audio>
+    <script src="script.js"></script>
+  </body>
+</html>

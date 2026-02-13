@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Letters For You 💌</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* ===== LETTER GRID (uses your global aesthetic) ===== */
+
+.title{
+    text-align:center;
+    margin-top:10px;
+}
+
+.letter-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:40px;
+    width:80%;
+    margin:40px auto 10px;
+}
+
+/* cards already styled in style.css */
+.letter-box{
+    height:120px;
+    border-radius:18px;
+    background:white;
+    color:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:0.3s ease;
+    font-size:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.letter-box:hover{
+    transform:scale(1.08);
+    background:#f4f4f4;
+}
+
+/* ===== VINTAGE POEM OVERLAY ===== */
+
+.poem-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+}
+
+.poem-paper{
+    width:60%;
+    max-width:700px;
+    max-height:80vh;
+    overflow-y:auto;
+    padding:50px;
+    border-radius:14px;
+    background:linear-gradient(#f5ecd8, #eadfcb);
+    color:#3b2d22;
+    box-shadow:0 0 40px rgba(0,0,0,0.6);
+    font-size:18px;
+    line-height:1.8;
+    position:relative;
+    animation:fadeIn 0.5s ease;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:800px){
+    .letter-grid{
+        grid-template-columns: repeat(2,1fr);
+        width:90%;
+    }
+    .poem-paper{
+        width:85%;
+        padding:30px;
+    }
+}
+
+</style>
+</head>
+
+<body class="fade-in">
+<a href="feb14.html" class="back-cute">
+  💗 back to gifts
+</a>
+
+<!-- 💗 FLOATING HEARTS (SCRIPT.JS WILL AUTO-GENERATE THEM) -->
+<div class="floating-hearts" aria-hidden="true"></div>
+
+<main class="page">
+<section class="card card--wide">
+
+<h1 class="title">Words straight from my heart to you ❤</h1>
+
+<div class="letter-grid">
+
+<div class="letter-box" onclick="openPoem(0)">💌 Letter I</div>
+<div class="letter-box" onclick="openPoem(1)">💌 Letter II</div>
+<div class="letter-box" onclick="openPoem(2)">💌 Letter III</div>
+<div class="letter-box" onclick="openPoem(3)">💌 Letter IV</div>
+<div class="letter-box" onclick="openPoem(4)">💌 Letter V</div>
+<div class="letter-box" onclick="openPoem(5)">💌 Letter VI</div>
+
+</div>
+
+</section>
+</main>
+
+<!-- ===== VINTAGE LETTER VIEW ===== -->
+<div class="poem-overlay" id="overlay">
+    <div class="poem-paper">    
+        <div class="close-btn" onclick="closePoem()">✕</div>
+        <div id="poemText"></div>
+    </div>
+</div>
+
+<audio id="bgMusic" src="assets/those-eyes.mp3" loop></audio>
+<script src="script.js"></script>
+
+<script>
+
+const poems = [
+
+`KISS ME AND KISS ME AGAIN
+
+Kiss me, and kiss me again 
+For ur love is sweeter than wine
+With all I am let me be urs 
+And ull be mine
+Mine not in possession 
+But mine in devotion 
+Mine in obsession 
+A never ending, ever growing passion 
+
+Its true that beauty fades and nothing lasts
+But the person inside sticks around for more than just a while 
+Oh they stay there thru all the crashes and blasts
+And its safe to say that I'm in love with u,
+With all of u
+
+U have a way with my heart
+U won it, earned it, took it apart
+U never miss a chance
+Ur eyes hold it hostage with each passing glance
+
+Every day it grows deeper in love with u
+Yearns for u, misses u, turns me wild for u
+Oh how I thought the heart I owned was loyal to me
+All it took was a taste of ur love nd now it runs from me
+
+Faster than all my thoughts and emotion 
+Faster than any living thing ud ever see in motion 
+Runs from me in a direction all to familiar
+It runs, it runs to u my dear
+
+If falling in love with u is a sin
+Consider me a sinner
+If continuing to do so a greater one 
+Fair enuf consider my good deeds undone
+I'll sin and lie no matter how great the cost
+If it means u hear wt I truly feel
+
+So for u I'll lie, lie abt the world as is 
+Soo hear me out, I believe ull know this
+The skies are green, grass blue
+Know this my darling
+I always will hate u❤`,
+
+`THE WORLD OR YOU
+
+The entire world fades in comparison to u
+The sun seems dim when I place it beside ur smile
+The cosmos lose their greatness when I look at u
+The ocean loses it mystery when I glance into those eyes
+Most people consider themselves lucky to be wealthy or maybe even strong
+I consider myself lucky cus I have u by my side
+I consider myself lucky cus I get to tell u that I love u
+More than I do me, I love u
+More than life itself, my love, I love U.`,
+
+`SHE IS GOD'S POETRY
+
+She is God's poetry,
+His similes, the way her hair moves like the ocean
+The way her eyes are my stars wer his metaphors 
+In her he personified beauty itself
+After all, she is God's poetry 
+
+She is God's poetry,
+And oh my is he a good poet,
+To create a being as beautiful as her
+Takes more that just a coincidence after all
+He crafted her, pouring every ounce of creativity and beauty
+After all, She is God's poetry 
+
+She is God's poetry,
+Her sweet voice, sounded no less than heaven's own harmony
+Every word which escaped her lips, felt like God's blessing upon mankind
+Every syllable, A serene touch from realms above
+After all, She is God's poetry
+
+She is God's poetry,
+Her touch, feels like the softest of rains as such
+When she rests her head on my chest, it feels ever so light as the morning sun
+And every hug, a personification of comfort itself
+After all, she is God's poetry
+
+She is God's poetry,
+No sane human, would every deny
+She was the embodiment of heavens sweet verses,
+The lines which I could hear for eons nd never tire 
+She is God's poetry, and I fell in love with every line.`,
+
+` NECESSITIES
+
+I dont WANT u to be wth me
+Yes, u heard it right
+I dont want u to be wth me
+And lemme finish
+It's in accordance to 
+The plant not wanting sunlight to thrive
+The animals not wanting air to survive
+The birds not wanting worms to live
+As they do not want these essentials that fuel their existence 
+So I do too
+Not want u to be near me
+Cus all of these are needs, necessities and not just desires`,
+
+`I AM FOR U
+
+Funny how a guy who was never really religious turns to god everyday now to ask for ur presence in his life 
+
+Funny how a guy who didnt care abt his future suddenly wants to be the most eligible man,
+for no one but you 
+
+Funny how the guy who swore up and down he'd never change cus a of girl,
+would set his whole identity ablaze if u mentioned it 
+
+Funny how a reckless carefree boy who never felt true jealousy,
+turned into a man who turns green when u even mention another dude
+
+Funny how the trainwreck of a guy who didnt care if he lived or died,
+now checks both sides of the road before crossing
+
+Funny how I'm the guy..and ur the reason for these changes 
+
+Ppl say love makes u crazy, some say it brings out the worst in people
+But funny how people were soo off
+Cus you my love, brought out the best in me
+The things I didnt know I was capable of u made me do
+Changes I didnt know I could afford u made me make
+And all of my free will
+Cus for me 
+If I am
+Then i am for u
+How u like me 
+I am
+How u want me
+I am 
+Because if i am
+Then i am for u❤`,
+
+`LIKE THEY DO
+
+I miss you...
+Alot..I miss you
+But not like how people do
+
+
+I miss you just like the sunflower misses the sun
+Longing for a moment of its ray's to touch its own
+
+
+I miss you like a peacock yearning for rain
+And when they at long last meet, it rejoices as tho it found life's true meaning without any pain
+
+
+I miss you like a bee searching tirelessly for its nectarous flower 
+Like it's a being on a mission, unhindered by any great or small power 
+
+I miss you like a parched field desperately craving a splash of water
+For oh how I'd drown even in a drop of ur presence, without any hesitation or falter
+
+
+I miss you more than the mountains miss the clouds
+How even tho they're always near, 
+A moment's separation and the 
+The mountains feels bare
+
+
+I miss you just how we miss the moon's absence next to the twinkling stars' light
+Because no matter how great in number, blessing us an extravagant sight
+It just doesnt feel right
+
+There's no doubt I miss you,
+And it's not like humans do
+It's just as the things god made and meant to be together 
+Cus when he made the sun and the sunflower, the peacock and the rain, and all the other things that we subconsciously make a pair
+He made us in the litter
+Yes my love our souls too were there.`
+
+];
+
+function openPoem(index){
+    document.getElementById("overlay").style.display="flex";
+    document.getElementById("poemText").innerText = poems[index];
+}
+
+function closePoem(){
+    document.getElementById("overlay").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

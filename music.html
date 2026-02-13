@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Songs 🎧</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fade-in">
+<a href="feb14.html" class="back-cute">
+  💗 back to gifts
+</a>
+
+<!-- floating hearts background -->
+<div class="floating-hearts"></div>
+
+
+<main class="page">
+
+<section class="card card--wide card--large">
+
+<h1>Heyy I made a playlist for you 💿</h1>
+<p class="subtitle">But you're gonna have to find it 😉</p> its hidden in one of these vinyls(all the best)
+
+<!-- 💿 VINYL GAME -->
+<div class="vinyl-row">
+
+  <div class="vinyl" data-correct="false">💿</div>
+  <div class="vinyl" data-correct="false">💿</div>
+  <div class="vinyl" data-correct="true">💿</div>
+  <div class="vinyl" data-correct="false">💿</div>
+  <div class="vinyl" data-correct="false">💿</div>
+  <div class="vinyl" data-correct="false">💿</div>
+
+</div>
+
+<p id="vinylMessage" class="subtitle"></p>
+
+<!-- 🎧 PLAYLIST REVEAL -->
+<div id="playlistReveal" class="music-player" style="display:none;">
+
+<iframe
+data-testid="embed-iframe"
+style="border-radius:12px"
+src="https://open.spotify.com/embed/playlist/3XPhJrqfaUgBYfxZuLuZJX?utm_source=generator"
+width="100%"
+height="352"
+frameBorder="0"
+allowfullscreen=""
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+</main>
+<audio id="bgMusic" src="assets/those-eyes.mp3" loop></audio>
+<script src="script.js"></script>
+</body>
+</html>
+
+<script src="script.js"></script>
+
+</body>
+</html>
