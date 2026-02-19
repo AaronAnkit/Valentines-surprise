@@ -222,14 +222,12 @@ if (countdown) {
   const unlockText = document.getElementById("unlockText");
 
   const updateCountdown = () => {
-    const now = new Date();
-    const targetYear =
-      now.getMonth() > 1 ||
-      (now.getMonth() === 1 && now.getDate() > 14)
-        ? now.getFullYear() + 1
-        : now.getFullYear();
-    const target = new Date(targetYear, 1, 14, 0, 0, 0);
-    const diff = target.getTime() - now.getTime();
+  const now = new Date();
+
+  // 💗 Valentine's of THIS year only
+  const target = new Date(now.getFullYear(), 1, 14, 0, 0, 0);
+  const diff = target.getTime() - now.getTime();
+
 
     if (diff <= 0) {
       countdown.style.display = "none";
